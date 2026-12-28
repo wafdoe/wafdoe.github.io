@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="Arial, sans-serif" fill="#131d35">
+  <defs>
+    <linearGradient id="sky" x2=".9" y2="1">
+      <stop stop-color="#e1eeff"/>
+      <stop offset="1" stop-color="#88b5ff"/>
+    </linearGradient>
+    <linearGradient id="area" x2="0" y2="1">
+      <stop stop-color="#b8d1ff"/>
+      <stop offset="1" stop-color="#f9fbff"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-25%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="16" stdDeviation="22" flood-color="#1548ae" flood-opacity=".21"/>
+    </filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h960v540H0z"/>
+  <path fill="#fff" opacity=".15" d="M0 0h490L0 396zM960 50v490H370z"/>
+  <rect x="89" y="70" width="782" height="520" rx="12" fill="white" filter="url(#shadow)"/>
+  <path d="M90 137h780M262 138v402" fill="none" stroke="#e6ebf3" stroke-width="2"/>
+  <path fill="#2855ff" d="M116 96h12l6 8 13-16h12l-25 31z"/>
+  <text x="164" y="111" font-size="25" letter-spacing="-1" font-weight="bold">Taskflow</text>
+  <circle cx="830" cy="103" r="16" fill="#2453ef"/>
+  <path d="M784 95v15m-8.5-7h17" stroke="#7e8daa" stroke-width="3"/>
+  <rect x="104" y="163" width="142" height="35" rx="5" fill="#eaf0ff"/>
+  <g fill="#2252f5">
+    <path d="M117 174h6v6h-6zm9 0h6v6h-6zm-9 9h6v6h-6zm9 0h6v6h-6z"/>
+    <text x="144" y="186" font-size="14" font-weight="bold">Dashboard</text>
+  </g>
+  <g fill="#636d88" font-size="14">
+    <text x="144" y="229">My tasks</text>
+    <text x="144" y="271">Projects</text>
+    <text x="144" y="313">Calendar</text>
+    <text x="144" y="355">Members</text>
+    <text x="144" y="397">Settings</text>
+  </g>
+  <path d="M117 222l6 6 10-11m-15 42h6l2 3h6v10h-14zM118 301h14v13h-14zM118 306h14M117 358q2-10 15 0M121 347a4 4 0 1 0 8 0 4 4 0 1 0-8 0M118 389h14m-14 6h14" fill="none" stroke="#637399" stroke-width="2"/>
+  <text x="294" y="196" font-size="27" font-weight="bold" letter-spacing="-1">Dashboard</text>
+  <rect x="739" y="167" width="99" height="33" rx="5" fill="#2554fe"/>
+  <text x="750" y="189" fill="white" font-size="14">+ New task</text>
+  <g stroke="#e7ecf6" stroke-width="2" fill="none">
+    <rect x="294" y="225" width="317" height="199" rx="8"/>
+    <rect x="630" y="225" width="208" height="199" rx="8"/>
+    <path d="M318 282h270M318 317h270M318 352h270M318 387h270M294 498h544"/>
+  </g>
+  <g font-size="16" font-weight="bold">
+    <text x="315" y="258">Activity</text>
+    <text x="653" y="258">Task status</text>
+    <text x="294" y="473">Today's tasks</text>
+  </g>
+  <path d="M318 366l38-26 38 8 39-39 38 12 39-24 38 7 40-26v109H318z" fill="url(#area)"/>
+  <path d="M318 366l38-26 38 8 39-39 38 12 39-24 38 7 40-26" stroke="#1b5bff" stroke-width="5" fill="none"/>
+  <g fill="none" stroke-width="22" transform="rotate(-90 733 341)">
+    <circle cx="733" cy="341" r="50" stroke="#dfe8ff"/>
+    <circle cx="733" cy="341" r="50" stroke="#73a7ff" stroke-dasharray="246 315"/>
+    <circle cx="733" cy="341" r="50" stroke="#2a58fa" stroke-dasharray="176 315"/>
+  </g>
+  <text x="713" y="349" font-size="21" font-weight="bold">72%</text>
+  <path stroke="#d8deef" stroke-width="10" d="M300 524h15m14 0h105m220 0h80m60 0h40"/>
+</svg>

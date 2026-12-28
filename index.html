@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" data-attr="content" data-en="Web services and games by Wafdoe, an independent developer." content="個人開発者 Wafdoe のポートフォリオ。Webサービスとゲームの制作実績を紹介します。">
+  <title data-en="Wafdoe — Web &amp; Game Developer">わふ堂｜ホームページ</title>
+  <link rel="icon" href="assets/images/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body id="home">
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="#home">
+        <img src="assets/images/mark.svg" width="40" height="28" alt="">
+        Wafdoe
+      </a>
+      <nav class="nav" aria-label="メインメニュー" data-attr="aria-label" data-en="Main">
+        <a href="#home" aria-current="location" data-en="Home">ホーム</a>
+        <a href="#works" data-en="Works">制作実績</a>
+        <a href="#about" data-en="About">自己紹介</a>
+      </nav>
+      <div class="language" role="group" aria-label="言語" data-attr="aria-label" data-en="Language">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <ellipse cx="12" cy="12" rx="4.3" ry="10"/>
+          <path d="M2 12h20"/>
+        </svg>
+        <button type="button" lang="ja" aria-label="日本語" aria-pressed="true">JP</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" lang="en" aria-label="English" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="name">
+      <img class="hero-art" src="assets/images/hero.webp" width="2060" height="763" fetchpriority="high" alt="">
+      <div class="container">
+        <p class="role" data-en="Web &amp; Game Developer">個人開発者</p>
+        <h1 id="name">Wafdoe<span></span></h1>
+        <p class="intro" data-en="I build web services and games.">Webサービスとゲームを開発しています。</p>
+        <!-- SNSのリンク先 -->
+        <div class="socials">
+          <a href="https://x.com/wafdoe" target="_blank" rel="noopener noreferrer" aria-label="X">
+            <img src="assets/images/x.svg" width="25" height="25" alt="">
+          </a>
+          <a href="https://www.youtube.com/@wafdoe" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <img src="assets/images/youtube.svg" width="25" height="25" alt="">
+          </a>
+          <a href="https://www.tiktok.com/@wafdoe" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+            <img src="assets/images/tiktok.svg" width="25" height="25" alt="">
+          </a>
+          <a href="https://github.com/wafdoe" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <img src="assets/images/github.svg" width="25" height="25" alt="">
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="works container" id="works" aria-labelledby="works-title">
+      <div class="section-head">
+        <h2 id="works-title" data-en="Works">制作実績</h2>
+        <div class="filters" role="group" aria-label="作品の絞り込み" data-attr="aria-label" data-en="Filter works">
+          <button type="button" data-filter="all" aria-pressed="true" data-en="All">すべて</button>
+          <button type="button" data-filter="web" aria-pressed="false" data-en="Web Service">Webサービス</button>
+          <button type="button" data-filter="game" aria-pressed="false" data-en="Game">ゲーム</button>
+        </div>
+      </div>
+      <div class="projects">
+        <article data-category="web">
+          <img class="cover" src="assets/images/investment-simulator.webp" width="1280" height="720" alt="">
+          <p class="category" data-en="Web Service">Webサービス</p>
+          <h3><a href="https://investment-simulator-zeta-ten.vercel.app/" target="_blank" rel="noopener noreferrer" data-en="Investment Simulator">資産形成シミュレーター</a></h3>
+        </article>
+        <article data-category="game">
+          <img class="cover" src="assets/images/afterglow.webp" alt="">
+          <p class="category" data-en="Game">ゲーム</p>
+          <h3><button type="button" aria-haspopup="dialog">Afterglow</button></h3>
+          <p hidden data-en="A pixel art platformer. Leap across the valley at sunset and find your way to the castle beyond the mountains.">夕暮れの谷を越えて、山の向こうの古城を目指すドット絵の横スクロールアクションゲームです。</p>
+        </article>
+        <article data-category="web">
+          <img class="cover" src="assets/images/wavebox.svg" alt="">
+          <p class="category" data-en="Web Service">Webサービス</p>
+          <h3><button type="button" aria-haspopup="dialog">Wavebox</button></h3>
+          <p hidden data-en="A browser-based audio editor. Select a section of the waveform to trim a recording and adjust its volume.">ブラウザ上で音声の波形を見ながら、必要な部分を切り出したり、音量を調整したりできる編集ツールです。</p>
+        </article>
+      </div>
+      <dialog aria-labelledby="project-title">
+        <form method="dialog"><button type="submit" aria-label="閉じる" data-attr="aria-label" data-en="Close" autofocus></button></form>
+        <img class="cover" alt="">
+        <div class="detail">
+          <p class="category"></p>
+          <h3 id="project-title"></h3>
+          <p class="description"></p>
+        </div>
+      </dialog>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <h2 id="about-title" data-en="About">自己紹介</h2>
+        <div>
+          <h3>Wafdoe / わふ堂</h3>
+          <p data-en="I’m an independent developer designing and building web services and games.">個人開発者。Webサービスやゲームの企画・設計から開発までを手がけています。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="container">
+    <small>© Wafdoe</small>
+    <a href="#home" data-en="Back to top">ページ上部へ</a>
+  </footer>
+</body>
+</html>
