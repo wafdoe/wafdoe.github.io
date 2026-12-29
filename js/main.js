@@ -17,7 +17,7 @@ for (const filter of filters) {
 for (const project of projects) {
   project.querySelector('button')?.addEventListener('click', () => {
     dialog.querySelector('img').src = project.querySelector('img').src;
-    dialog.querySelector('.category').textContent = project.querySelector('.category').textContent;
+    dialog.querySelector('.category').replaceWith(project.querySelector('.category').cloneNode(true));
     dialog.querySelector('h3').textContent = project.querySelector('h3').textContent;
     dialog.querySelector('.description').textContent = project.querySelector('p[hidden]').textContent;
     dialog.showModal();

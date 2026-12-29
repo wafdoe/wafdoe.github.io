@@ -205,8 +205,16 @@ article { position: relative; container-type: inline-size; }
   margin: 22px 0 8px;
   font-weight: 600;
   font-size: 13px;
+  line-height: 20px;
 }
 .category::before { content: ""; width: 7px; height: 7px; background: var(--accent); }
+.status {
+  padding-inline: 8px;
+  background: var(--accent);
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 700;
+}
 h3 { font-size: 26px; font-weight: 670; letter-spacing: -.035em; }
 @container (width < 290px) {
   h3 { font-size: 9cqw; }
