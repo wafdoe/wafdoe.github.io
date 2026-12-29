@@ -6,6 +6,12 @@
 }
 
 :root {
+  color-scheme: light;
+  --surface: #fff;
+  --section: #f4f6fb;
+  --line: #e9ecf2;
+  --divider: #d8dbe1;
+  --hero: linear-gradient(110deg, #f5f7fc, #eaedf6);
   --blue: #1549f6;
   --ink: #101319;
   --gray: #636975;
@@ -14,12 +20,24 @@
   scroll-padding-top: var(--header);
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #0d1017;
+  --section: #141925;
+  --line: #252c3a;
+  --divider: #394255;
+  --hero: linear-gradient(110deg, #121722, #121c32);
+  --ink: #f3f6ff;
+  --gray: #afb9cd;
+  --blue: #82abff;
+}
+
 * { box-sizing: border-box; }
 body, h1, h2, h3, p { margin: 0; }
 body {
   color: var(--ink);
   font-family: Inter, "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", Meiryo, sans-serif;
-  background: white;
+  background: var(--surface);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -44,8 +62,8 @@ a:hover, button:hover, [aria-pressed="true"], [aria-current] { color: var(--blue
   position: sticky;
   top: 0;
   z-index: 1;
-  background: white;
-  border-bottom: 1px solid #e9ecf2;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
 }
 
 .header-inner, .brand, .nav, .language, .socials, .section-head, .filters, footer {
@@ -76,7 +94,7 @@ a:hover, button:hover, [aria-pressed="true"], [aria-current] { color: var(--blue
 .language {
   margin-left: clamp(30px, 3.6vw, 64px);
   padding-left: clamp(24px, 2.8vw, 50px);
-  border-left: 1px solid #d8dbe1;
+  border-left: 1px solid var(--divider);
   height: 23px;
   font-size: 13px;
   font-weight: 600;
@@ -84,6 +102,15 @@ a:hover, button:hover, [aria-pressed="true"], [aria-current] { color: var(--blue
 .language button { padding: 12px 9px; }
 .language button:last-child { padding-right: 0; }
 .language span { color: #acb2bd; font-weight: 400; }
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 44px;
+  margin-inline: 16px -10px;
+}
+[data-theme="dark"] .moon, :root:not([data-theme="dark"]) .sun { display: none; }
+[data-theme="dark"] .brand img { filter: brightness(1.6) saturate(.7); }
 
 /* Introduction */
 .hero {
@@ -92,7 +119,8 @@ a:hover, button:hover, [aria-pressed="true"], [aria-current] { color: var(--blue
   align-items: center;
   overflow: hidden;
   height: clamp(420px, 37.5vw, 650px);
-  background: linear-gradient(110deg, #f5f7fc, #eaedf6);
+  background: var(--hero);
+  isolation: isolate;
 }
 .hero-art {
   position: absolute;
@@ -104,6 +132,10 @@ a:hover, button:hover, [aria-pressed="true"], [aria-current] { color: var(--blue
   mask-image: linear-gradient(to right, transparent, black 32% 92%, transparent),
               linear-gradient(to bottom, transparent, black 1.8%);
   mask-composite: intersect;
+}
+[data-theme="dark"] .hero-art {
+  filter: invert(1) hue-rotate(180deg) contrast(1.15);
+  mix-blend-mode: screen;
 }
 .hero .container { position: relative; }
 .role {
@@ -139,9 +171,13 @@ h1 span {
 .socials { margin: clamp(22px, 2.4vw, 44px) 0 0 -7px; gap: 14px; }
 .socials a { display: grid; place-items: center; width: 40px; height: 44px; }
 .socials img { transition: filter .18s; }
+[data-theme="dark"] .socials img { filter: invert(.96); }
 .socials [aria-label="YouTube"] img { transform: scale(1.14); }
 .socials a:is(:hover, :focus-visible) img {
   filter: invert(24%) sepia(100%) hue-rotate(189deg) saturate(948%);
+}
+[data-theme="dark"] .socials a:is(:hover, :focus-visible) img {
+  filter: invert(56%) sepia(100%) hue-rotate(189deg) saturate(250%);
 }
 
 /* Works */
@@ -170,6 +206,7 @@ body:has(dialog[open]) { overflow: hidden; }
 dialog {
   border: none;
   color: inherit;
+  background: var(--surface);
   padding: 0;
   width: min(90%, 630px);
   max-height: 90dvh;
@@ -181,7 +218,7 @@ dialog button {
   right: 0;
   width: 46px;
   height: 46px;
-  background: white;
+  background: var(--surface);
 }
 dialog button::before, dialog button::after {
   content: "";
@@ -200,7 +237,7 @@ dialog button::after { transform: rotate(-45deg); }
 .description, .about p { margin-top: 16px; line-height: 2; letter-spacing: .02em; }
 
 /* Profile */
-.about { background: #f4f6fb; }
+.about { background: var(--section); }
 .about .container { display: grid; grid-template-columns: 40% 1fr; align-items: start; }
 .about p { max-width: 28em; }
 footer { justify-content: space-between; padding-block: 26px; }
@@ -224,6 +261,7 @@ small, footer a { font-size: 13px; font-weight: 550; }
   .nav { gap: 20px; font-size: 14px; }
   .language { margin-left: 18px; padding-left: 12px; }
   .language svg { display: none; }
+  .theme-toggle { margin-inline: 6px -10px; }
   .hero { height: auto; display: block; text-align: center; padding-top: 48px; }
   .hero-art {
     position: absolute;
@@ -262,11 +300,19 @@ small, footer a { font-size: 13px; font-weight: 550; }
   .language button { padding-inline: 6px; }
 }
 
-@media (max-width: 365px) {
+@media (max-width: 410px) {
+  .header-inner { width: 92%; }
   .brand { font-size: 18px; }
   .brand img { width: 26px; }
   .nav { gap: 10px; font-size: 12px; }
   .language { margin-left: 9px; padding-left: 4px; }
+  .theme-toggle { margin-inline: 2px -8px; width: 34px; }
+  .theme-toggle svg { width: 18px; }
+}
+
+@media (max-width: 345px) {
+  .brand { gap: 3px; font-size: 17px; }
+  .brand img { width: 22px; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
