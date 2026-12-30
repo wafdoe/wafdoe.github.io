@@ -69,40 +69,44 @@
     </section>
 
     <section class="works container" id="works" aria-labelledby="works-title">
-      <div class="section-head">
-        <h2 id="works-title" data-en="Works">制作物</h2>
-        <div class="filters" role="group" aria-label="作品の絞り込み" data-attr="aria-label" data-en="Filter works">
-          <button type="button" data-filter="all" aria-pressed="true" data-en="All">すべて</button>
-          <button type="button" data-filter="web" aria-pressed="false" data-en="Web Service">Webサービス</button>
-          <button type="button" data-filter="game" aria-pressed="false" data-en="Game">ゲーム</button>
-        </div>
-      </div>
-      <div class="projects">
-        <article data-category="web">
-          <img class="cover" src="assets/images/investment-simulator.webp" width="1280" height="720" alt="">
-          <p class="category" data-en="Web Service">Webサービス</p>
-          <h3><a href="https://investment-simulator-zeta-ten.vercel.app/" target="_blank" rel="noopener noreferrer" data-en="Investment Simulator">資産形成シミュレーター</a></h3>
-        </article>
-        <article data-category="game">
+      <h2 id="works-title" data-en="Works">制作物</h2>
+      <section class="projects" aria-labelledby="games-title">
+        <h3 id="games-title" data-en="Games">ゲーム</h3>
+        <article>
           <img class="cover" src="assets/images/afterglow.webp" alt="">
-          <p class="category">
-            <span data-en="Game">ゲーム</span>
+          <div class="project-info">
             <span class="status" data-en="In development">制作中</span>
-          </p>
-          <h3><button type="button" aria-haspopup="dialog" data-en="Untitled Game">タイトル未定</button></h3>
-          <p hidden data-en="The artwork shown here is a placeholder.">掲載画像はサンプルです。</p>
+            <h4><button type="button" aria-haspopup="dialog" data-en="Untitled Game">タイトル未定</button></h4>
+          </div>
+          <p data-en="The artwork is a placeholder.">掲載画像はサンプルです。</p>
         </article>
-        <article data-category="web">
+      </section>
+      <section class="projects" aria-labelledby="web-games-title">
+        <h3 id="web-games-title" data-en="Web Games">Webゲーム</h3>
+        <article>
           <img class="cover" src="assets/images/wafdoe-search.webp" width="960" height="540" alt="">
-          <p class="category" data-en="Web Service">Webサービス</p>
-          <h3><a href="https://wafdoe-search.pages.dev/" target="_blank" rel="noopener noreferrer">Wafdoe. -search</a></h3>
+          <h4><a href="https://wafdoe-search.pages.dev/" target="_blank" rel="noopener noreferrer">Wafdoe. -search</a></h4>
+          <p data-en="Each search changes the scenery.">検索した言葉で景色が変わるゲーム。</p>
         </article>
-      </div>
+        <article>
+          <img class="cover oekaki-cover" src="assets/images/oekaki-kaido.jpg" width="1200" height="600" alt="">
+          <h4><a href="https://wafdoe-doodle.wafdoe.workers.dev/" target="_blank" rel="noopener noreferrer" data-en="Oekaki Kaido">おえかき街道</a></h4>
+          <p data-en="Cars follow the roads you draw.">描いた線が道になり、車が走ります。</p>
+        </article>
+      </section>
+      <section class="projects" aria-labelledby="services-title">
+        <h3 id="services-title" data-en="Web Services">Webサービス</h3>
+        <article>
+          <img class="cover" src="assets/images/investment-simulator.webp" width="1280" height="720" alt="">
+          <h4><a href="https://investment-simulator-zeta-ten.vercel.app/" target="_blank" rel="noopener noreferrer" data-en="Investment Simulator">資産形成シミュレーター</a></h4>
+          <p data-en="Estimate how your savings grow.">積立額と利回りで将来の資産を試算。</p>
+        </article>
+      </section>
       <dialog aria-labelledby="project-title">
         <form method="dialog"><button type="submit" aria-label="閉じる" data-attr="aria-label" data-en="Close" autofocus></button></form>
         <img class="cover" alt="">
         <div class="detail">
-          <p class="category"></p>
+          <span class="status"></span>
           <h3 id="project-title"></h3>
           <p class="description"></p>
         </div>

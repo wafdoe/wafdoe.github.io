@@ -32,7 +32,7 @@
 }
 
 * { box-sizing: border-box; }
-body, h1, h2, h3, p { margin: 0; }
+body, h1, h2, h3, h4, p { margin: 0; }
 body {
   color: var(--ink);
   font-family: Inter, "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", Meiryo, sans-serif;
@@ -64,7 +64,7 @@ a, button { transition: color .18s; }
   border-bottom: 1px solid var(--line);
 }
 
-.header-inner, .brand, .nav, .language, .socials, .section-head, .filters, footer {
+.header-inner, .brand, .nav, .language, .socials, footer {
   display: flex;
   align-items: center;
 }
@@ -81,9 +81,8 @@ a, button { transition: color .18s; }
   letter-spacing: -.055em;
 }
 .nav { gap: clamp(32px, 3.6vw, 64px); font-weight: 600; font-size: 15px; }
-.nav a, .filters button { position: relative; padding-block: 12px; }
-.nav a:is([aria-current], :hover)::after,
-.filters button:is([aria-pressed="true"], :hover)::after {
+.nav a { position: relative; padding-block: 12px; }
+.nav a:is([aria-current], :hover)::after {
   content: "";
   position: absolute;
   background: var(--accent);
@@ -102,7 +101,7 @@ a, button { transition: color .18s; }
 .language button:last-child { padding-right: 0; }
 .language span { color: var(--divider); font-weight: 400; }
 .language button:is([aria-pressed="true"], :hover),
-h3 :is(a, button):hover, footer a:hover {
+h4 :is(a, button):hover, footer a:hover {
   color: var(--ink);
   text-decoration: underline 2px var(--accent);
   text-underline-offset: .38em;
@@ -184,7 +183,7 @@ h1 span {
 
 /* Works */
 .works, .about { padding-block: clamp(64px, 5.3vw, 96px) clamp(80px, 7vw, 120px); }
-.section-head { justify-content: space-between; margin-bottom: clamp(30px, 2.6vw, 48px); }
+.works h2 { margin-bottom: clamp(30px, 2.6vw, 48px); }
 h2 {
   font-size: clamp(40px, 3.5vw, 58px);
   letter-spacing: -.055em;
@@ -192,35 +191,47 @@ h2 {
   font-weight: 700;
 }
 h2:lang(ja) { font-size: clamp(28px, 2.6vw, 44px); letter-spacing: .035em; }
-.filters { gap: 34px; font-size: 15px; color: var(--muted); font-weight: 550; }
-.filters button { min-width: 31px; }
-.filters button:is([aria-pressed="true"], :hover) { color: var(--ink); }
-.projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
-article { position: relative; container-type: inline-size; }
-.cover { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; }
-.category {
+h3 { font-size: 26px; font-weight: 670; letter-spacing: -.035em; }
+.projects {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px 32px;
+}
+.projects + .projects { margin-top: clamp(40px, 4vw, 64px); }
+.projects h3 {
+  grid-column: 1 / -1;
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin: 22px 0 8px;
-  font-weight: 600;
-  font-size: 13px;
-  line-height: 20px;
+  gap: 12px;
+  font-size: clamp(20px, 1.75vw, 26px);
+  letter-spacing: .01em;
 }
-.category::before { content: ""; width: 7px; height: 7px; background: var(--accent); }
+.projects h3::before { content: ""; width: 5px; height: 1em; background: var(--accent); }
+.projects h3::after { content: ""; flex: 1; height: 1px; margin-left: 10px; background: var(--divider); }
+.projects article { position: relative; }
+.projects article p {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.projects .cover { margin-bottom: 14px; }
+.project-info { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.cover { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; }
+.oekaki-cover { object-fit: contain; background: #e8c28d; }
 .status {
+  display: inline-block;
   padding-inline: 8px;
   background: var(--accent);
   color: var(--navy);
   font-size: 12px;
   font-weight: 700;
+  line-height: 20px;
 }
-h3 { font-size: 26px; font-weight: 670; letter-spacing: -.035em; }
-@container (width < 290px) {
-  h3 { font-size: 9cqw; }
-}
-h3 :is(a, button) { display: block; text-align: left; width: 100%; letter-spacing: inherit; }
-h3 :is(a, button)::before { content: ""; position: absolute; inset: 0; }
+.status:empty { display: none; }
+h4 { font-size: clamp(18px, 1.6vw, 24px); font-weight: 600; line-height: 1.45; letter-spacing: -.015em; }
+h4 :is(a, button) { display: block; text-align: left; width: 100%; letter-spacing: inherit; }
+h4 :is(a, button)::before { content: ""; position: absolute; inset: 0; }
 body:has(dialog[open]) { overflow: hidden; }
 dialog {
   border: none;
@@ -252,7 +263,7 @@ dialog button::before, dialog button::after {
 }
 dialog button::after { transform: rotate(-45deg); }
 .detail { padding: 5%; }
-.detail .category { margin-top: 0; }
+.detail .status { margin-bottom: 8px; }
 .description, .about p { margin-top: 16px; line-height: 2; letter-spacing: .02em; }
 
 /* Profile */
@@ -269,7 +280,7 @@ small, footer a { font-size: 13px; font-weight: 550; }
   .hero { height: 40vw; min-height: 370px; }
   h1 { font-size: 8.8vw; }
   .intro { font-size: 15px; letter-spacing: 0; }
-  .projects { gap: 22px; }
+  .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .about .container { grid-template-columns: 44% 1fr; }
 }
 
@@ -297,13 +308,11 @@ small, footer a { font-size: 13px; font-weight: 550; }
   .intro { font-size: clamp(13px, 3.6vw, 16px); }
   .socials { margin: 14px 0; gap: 9px; }
   .socials img { width: 22px; height: 22px; }
-  .section-head { flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
+  .works h2 { margin-bottom: 24px; }
   .works, .about { padding-block: 48px 60px; }
   h2 { font-size: 36px; }
   h2:lang(ja) { font-size: 26px; }
-  .filters { gap: 25px; font-size: 14px; }
-  .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; }
-  .category { margin: 16px 0 6px; }
+  .projects { gap: 16px 22px; }
   h3 { font-size: 23px; }
   .about .container { grid-template-columns: 1fr; gap: 28px; }
   .about p, .description { font-size: 15px; margin-top: 10px; }

@@ -1,25 +1,12 @@
 const projects = document.querySelectorAll('.projects article');
-const filters = document.querySelectorAll('.filters button');
 const dialog = document.querySelector('dialog');
-
-for (const filter of filters) {
-  filter.addEventListener('click', () => {
-    for (const button of filters) {
-      button.setAttribute('aria-pressed', button === filter);
-    }
-    const category = filter.dataset.filter;
-    for (const project of projects) {
-      project.hidden = category !== 'all' && project.dataset.category !== category;
-    }
-  });
-}
 
 for (const project of projects) {
   project.querySelector('button')?.addEventListener('click', () => {
     dialog.querySelector('img').src = project.querySelector('img').src;
-    dialog.querySelector('.category').replaceWith(project.querySelector('.category').cloneNode(true));
-    dialog.querySelector('h3').textContent = project.querySelector('h3').textContent;
-    dialog.querySelector('.description').textContent = project.querySelector('p[hidden]').textContent;
+    dialog.querySelector('.status').textContent = project.querySelector('.status')?.textContent ?? '';
+    dialog.querySelector('h3').textContent = project.querySelector('h4').textContent;
+    dialog.querySelector('.description').textContent = project.querySelector('p').textContent;
     dialog.showModal();
   });
 }
