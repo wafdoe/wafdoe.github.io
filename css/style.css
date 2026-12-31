@@ -219,6 +219,7 @@ h3 { font-size: 26px; font-weight: 670; letter-spacing: -.035em; }
 .project-info { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .cover { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; }
 .oekaki-cover { object-fit: contain; background: #e8c28d; }
+.dont-match-cover { object-position: 85% center; }
 .status {
   display: inline-block;
   padding-inline: 8px;
