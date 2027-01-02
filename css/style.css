@@ -83,7 +83,9 @@ h2:lang(ja) { font-size: clamp(28px, 2.6vw, 44px); letter-spacing: .035em; }
   font-size: 26px;
   font-weight: 770;
   letter-spacing: -.055em;
+  white-space: nowrap;
 }
+.brand span { font-size: .7em; font-weight: 700; letter-spacing: .025em; }
 .nav { gap: clamp(32px, 3.6vw, 64px); font-weight: 600; font-size: 15px; }
 .nav a { position: relative; padding-block: 12px; }
 .nav a:is([aria-current], :hover)::after {
